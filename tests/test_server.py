@@ -14,6 +14,7 @@ from unittest.mock import MagicMock, patch
 from urllib.parse import urlencode
 
 from src.server import (
+    TEMPLATES_DIR,
     ServerMode,
     WebAppHandler,
     WebAppHTTPServer,
@@ -143,6 +144,17 @@ class WebAppHandlerTestCase(unittest.TestCase):
         self.assertEqual(response.status, 200)
         self.assertIn(b"--sidebar-width", content)
         self.assertTrue(response.getheader("Content-type", "").startswith("text/css"))
+
+    def test_all_templates_have_required_page_structure(self) -> None:
+        """Проверяет header, body, main, footer и Bootstrap во всех шаблонах."""
+
+        for template_path in TEMPLATES_DIR.glob("*.html"):
+            with self.subTest(template=template_path.name):
+                html = template_path.read_text(encoding="utf-8")
+                for tag in ("header", "body", "main", "footer"):
+                    self.assertIn(f"<{tag}", html)
+                    self.assertIn(f"</{tag}>", html)
+                self.assertIn("bootstrap@5.3.3", html)
 
     def test_template_read_error_returns_500_page(self) -> None:
         """Проверяет страницу 500 при ошибке чтения HTML-шаблона."""
