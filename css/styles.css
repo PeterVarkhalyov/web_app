@@ -1,0 +1,103 @@
+:root {
+    --sidebar-width: 220px;
+}
+
+body {
+    min-height: 100vh;
+    background: #fff;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-width);
+    background: #212529;
+    z-index: 1030;
+}
+
+.brand-mark {
+    width: 28px;
+    height: 28px;
+}
+
+.sidebar .nav-link {
+    color: #ced4da;
+    border-radius: .35rem;
+    padding: .55rem .75rem;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    color: #fff;
+    background: #0d6efd;
+}
+
+.sidebar-footer {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.page-content {
+    min-height: 100vh;
+    margin-left: var(--sidebar-width);
+    padding: 3rem 2rem;
+}
+
+.page-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.catalog-shell {
+    max-width: 940px;
+}
+
+.contacts-shell {
+    max-width: 1040px;
+}
+
+.product-card {
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.catalog-card {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.catalog-thumbnail {
+    min-height: 195px;
+}
+
+.error-page {
+    display: grid;
+    min-height: calc(100vh - 6rem);
+    place-items: center;
+    text-align: center;
+}
+
+.error-code {
+    color: #0d6efd;
+    font-size: clamp(5rem, 14vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+@media (max-width: 767.98px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+    }
+
+    .sidebar-footer {
+        position: static;
+    }
+
+    .page-content {
+        margin-left: 0;
+        padding: 2rem 1rem;
+    }
+}
